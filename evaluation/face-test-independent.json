@@ -1,0 +1,77 @@
+{
+  "category": "face",
+  "model": "yunet",
+  "model_version": "2026may",
+  "dataset": "wider_face",
+  "split": "test",
+  "policy_version": "2.2",
+  "fingerprint": "cf03589ac40aa8a68bfcad8bc5bbb793785f12674cb2e83aa8cf3b05408b5a49",
+  "thresholds": {
+    "hidden": 0.3,
+    "flagged": 0.2
+  },
+  "conditions": {
+    "clean": {
+      "images": 163,
+      "hidden": {
+        "targets": 1186,
+        "recall": 0.7664,
+        "covered_recall": 0.8491,
+        "covered_recall_low": 0.8276,
+        "precision": 0.4631,
+        "ap50": 0.7333,
+        "false_alarms": 1054
+      },
+      "hidden_or_flagged": {
+        "targets": 1186,
+        "recall": 0.7909,
+        "covered_recall": 0.8929,
+        "covered_recall_low": 0.874,
+        "precision": 0.2883,
+        "ap50": 0.7333,
+        "false_alarms": 2316
+      },
+      "latency_ms": {
+        "median": 108,
+        "p95": 300
+      },
+      "by_tag": {
+        "blurred": {
+          "targets": 948,
+          "recall": 0.7384,
+          "covered_recall": 0.8365
+        },
+        "extreme_light": {
+          "targets": 29,
+          "recall": 0.6897,
+          "covered_recall": 0.6897
+        },
+        "large": {
+          "targets": 365,
+          "recall": 0.9123,
+          "covered_recall": 0.9288
+        },
+        "medium": {
+          "targets": 435,
+          "recall": 0.8184,
+          "covered_recall": 0.892
+        },
+        "occluded": {
+          "targets": 383,
+          "recall": 0.6057,
+          "covered_recall": 0.7389
+        },
+        "small": {
+          "targets": 386,
+          "recall": 0.5699,
+          "covered_recall": 0.7254
+        },
+        "unusual_pose": {
+          "targets": 78,
+          "recall": 0.6026,
+          "covered_recall": 0.7436
+        }
+      }
+    }
+  }
+}

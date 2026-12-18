@@ -1,0 +1,176 @@
+schema: '2.0'
+stages:
+  documents:
+    cmd: python -m mlops.make_documents
+    deps:
+    - path: mlops/make_documents.py
+      hash: md5
+      md5: fc46e6874e57a63681a4d804dacde873
+      size: 5003
+    outs:
+    - path: data/documents
+      hash: md5
+      md5: ea2d5a06d7b6f4aa50cf7e6e101ff5b5.dir
+      size: 2752841
+      nfiles: 61
+  wider_face:
+    cmd: python -m mlops.fetch_wider
+    deps:
+    - path: mlops/fetch_wider.py
+      hash: md5
+      md5: 007016180319f7ca5bb9d3420aebfd2f
+      size: 5999
+    outs:
+    - path: data/wider_face
+      hash: md5
+      md5: ad9c3ae3c85e2f907fffe9a6886496b3.dir
+      size: 27480689
+      nfiles: 245
+  plates:
+    cmd: python -m mlops.fetch_plates --limit 360
+    deps:
+    - path: mlops/fetch_plates.py
+      hash: md5
+      md5: b79f946665a771e115314a75dee7db84
+      size: 3121
+    outs:
+    - path: data/plates
+      hash: md5
+      md5: d1b57dc4634a0a6a6be7b9cfec67fe37.dir
+      size: 44784766
+      nfiles: 885
+  evaluate@face:
+    cmd: python -m mlops.evaluate face --split test
+    deps:
+    - path: backend/app/detection
+      hash: md5
+      md5: 8c38ed77c680173b035058dfac15f87a.dir
+      size: 99405
+      nfiles: 20
+    - path: config/policies/default.yaml
+      hash: md5
+      md5: 9e51601ffa71a7a1a140aa21ef8009ac
+      size: 3638
+    - path: data/wider_face
+      hash: md5
+      md5: ad9c3ae3c85e2f907fffe9a6886496b3.dir
+      size: 27480689
+      nfiles: 245
+    - path: mlops/evaluate.py
+      hash: md5
+      md5: 3f23a14dcf791a8af6abda96dad636bc
+      size: 7484
+    - path: mlops/metrics.py
+      hash: md5
+      md5: b1153ba6d6a9aabf3e39ebb9de195d92
+      size: 4486
+    - path: models/manifest.yaml
+      hash: md5
+      md5: 90fa5abbadb1296266aeabd3c67959f3
+      size: 2706
+    outs:
+    - path: evaluation/face-test.json
+      hash: md5
+      md5: a049fe160f099e4fa8f3205dbec5dddc
+      size: 6198
+  evaluate@license_plate:
+    cmd: python -m mlops.evaluate license_plate --split test
+    deps:
+    - path: backend/app/detection
+      hash: md5
+      md5: 8c38ed77c680173b035058dfac15f87a.dir
+      size: 99405
+      nfiles: 20
+    - path: config/policies/default.yaml
+      hash: md5
+      md5: 9e51601ffa71a7a1a140aa21ef8009ac
+      size: 3638
+    - path: data/plates
+      hash: md5
+      md5: d1b57dc4634a0a6a6be7b9cfec67fe37.dir
+      size: 44784766
+      nfiles: 885
+    - path: mlops/evaluate.py
+      hash: md5
+      md5: 3f23a14dcf791a8af6abda96dad636bc
+      size: 7484
+    - path: mlops/metrics.py
+      hash: md5
+      md5: b1153ba6d6a9aabf3e39ebb9de195d92
+      size: 4486
+    - path: models/manifest.yaml
+      hash: md5
+      md5: 90fa5abbadb1296266aeabd3c67959f3
+      size: 2706
+    outs:
+    - path: evaluation/license_plate-test.json
+      hash: md5
+      md5: 99361338834dbaaaec23e5c5a33641be
+      size: 4190
+  evaluate@sensitive_text:
+    cmd: python -m mlops.evaluate sensitive_text --split test
+    deps:
+    - path: backend/app/detection
+      hash: md5
+      md5: 8c38ed77c680173b035058dfac15f87a.dir
+      size: 99405
+      nfiles: 20
+    - path: config/policies/default.yaml
+      hash: md5
+      md5: 9e51601ffa71a7a1a140aa21ef8009ac
+      size: 3638
+    - path: data/documents
+      hash: md5
+      md5: ea2d5a06d7b6f4aa50cf7e6e101ff5b5.dir
+      size: 2752841
+      nfiles: 61
+    - path: mlops/evaluate.py
+      hash: md5
+      md5: 3f23a14dcf791a8af6abda96dad636bc
+      size: 7484
+    - path: mlops/metrics.py
+      hash: md5
+      md5: b1153ba6d6a9aabf3e39ebb9de195d92
+      size: 4486
+    - path: models/manifest.yaml
+      hash: md5
+      md5: 90fa5abbadb1296266aeabd3c67959f3
+      size: 2706
+    outs:
+    - path: evaluation/sensitive_text-test.json
+      hash: md5
+      md5: 1babf3efc7baf0b0da80c51376def37c
+      size: 7947
+  gate@face:
+    cmd: python -m mlops.gate face
+    deps:
+    - path: config/quality_gate.yaml
+      hash: md5
+      md5: 69cfe38b553905ceb7daf378a578d614
+      size: 1232
+    - path: evaluation/face-test.json
+      hash: md5
+      md5: a049fe160f099e4fa8f3205dbec5dddc
+      size: 6198
+  gate@license_plate:
+    cmd: python -m mlops.gate license_plate
+    deps:
+    - path: config/quality_gate.yaml
+      hash: md5
+      md5: 69cfe38b553905ceb7daf378a578d614
+      size: 1232
+    - path: evaluation/license_plate-test.json
+      hash: md5
+      md5: 99361338834dbaaaec23e5c5a33641be
+      size: 4190
+  gate@sensitive_text:
+    cmd: python -m mlops.gate sensitive_text
+    deps:
+    - path: config/quality_gate.yaml
+      hash: md5
+      md5: 69cfe38b553905ceb7daf378a578d614
+      size: 1232
+    - path: evaluation/sensitive_text-test.json
+      hash: md5
+      md5: 1babf3efc7baf0b0da80c51376def37c
+      size: 7947

@@ -1,0 +1,263 @@
+{
+  "category": "face",
+  "model": "retinaface_r34",
+  "model_version": "yakhyo-v0.0.1",
+  "dataset": "wider_face",
+  "split": "test",
+  "policy_version": "2.2",
+  "fingerprint": "cf03589ac40aa8a68bfcad8bc5bbb793785f12674cb2e83aa8cf3b05408b5a49",
+  "thresholds": {
+    "hidden": 0.3,
+    "flagged": 0.2
+  },
+  "conditions": {
+    "clean": {
+      "images": 163,
+      "hidden": {
+        "targets": 1186,
+        "recall": 0.7934,
+        "covered_recall": 0.8263,
+        "covered_recall_low": 0.8037,
+        "precision": 0.7948,
+        "ap50": 0.8242,
+        "false_alarms": 243
+      },
+      "hidden_or_flagged": {
+        "targets": 1186,
+        "recall": 0.8128,
+        "covered_recall": 0.8499,
+        "covered_recall_low": 0.8285,
+        "precision": 0.7042,
+        "ap50": 0.8242,
+        "false_alarms": 405
+      },
+      "latency_ms": {
+        "median": 889,
+        "p95": 5325
+      },
+      "by_tag": {
+        "blurred": {
+          "targets": 948,
+          "recall": 0.7574,
+          "covered_recall": 0.7975
+        },
+        "extreme_light": {
+          "targets": 29,
+          "recall": 0.7586,
+          "covered_recall": 0.7931
+        },
+        "large": {
+          "targets": 365,
+          "recall": 0.9562,
+          "covered_recall": 0.9562
+        },
+        "medium": {
+          "targets": 435,
+          "recall": 0.8782,
+          "covered_recall": 0.8966
+        },
+        "occluded": {
+          "targets": 383,
+          "recall": 0.6214,
+          "covered_recall": 0.6867
+        },
+        "small": {
+          "targets": 386,
+          "recall": 0.544,
+          "covered_recall": 0.6244
+        },
+        "unusual_pose": {
+          "targets": 78,
+          "recall": 0.7436,
+          "covered_recall": 0.7692
+        }
+      }
+    },
+    "dark": {
+      "images": 163,
+      "hidden": {
+        "targets": 1186,
+        "recall": 0.6265,
+        "covered_recall": 0.6518,
+        "covered_recall_low": 0.6242,
+        "precision": 0.8453,
+        "ap50": 0.6959,
+        "false_alarms": 136
+      },
+      "hidden_or_flagged": {
+        "targets": 1186,
+        "recall": 0.6619,
+        "covered_recall": 0.6965,
+        "covered_recall_low": 0.6697,
+        "precision": 0.7795,
+        "ap50": 0.6959,
+        "false_alarms": 222
+      },
+      "latency_ms": {
+        "median": 1039,
+        "p95": 5372
+      },
+      "by_tag": {
+        "blurred": {
+          "targets": 948,
+          "recall": 0.558,
+          "covered_recall": 0.5897
+        },
+        "extreme_light": {
+          "targets": 29,
+          "recall": 0.6207,
+          "covered_recall": 0.6207
+        },
+        "large": {
+          "targets": 365,
+          "recall": 0.9205,
+          "covered_recall": 0.9233
+        },
+        "medium": {
+          "targets": 435,
+          "recall": 0.7333,
+          "covered_recall": 0.754
+        },
+        "occluded": {
+          "targets": 383,
+          "recall": 0.3943,
+          "covered_recall": 0.4334
+        },
+        "small": {
+          "targets": 386,
+          "recall": 0.228,
+          "covered_recall": 0.2798
+        },
+        "unusual_pose": {
+          "targets": 78,
+          "recall": 0.5641,
+          "covered_recall": 0.6282
+        }
+      }
+    },
+    "blur": {
+      "images": 163,
+      "hidden": {
+        "targets": 1186,
+        "recall": 0.4958,
+        "covered_recall": 0.5143,
+        "covered_recall_low": 0.4859,
+        "precision": 0.8364,
+        "ap50": 0.5588,
+        "false_alarms": 115
+      },
+      "hidden_or_flagged": {
+        "targets": 1186,
+        "recall": 0.5219,
+        "covered_recall": 0.5489,
+        "covered_recall_low": 0.5205,
+        "precision": 0.7865,
+        "ap50": 0.5588,
+        "false_alarms": 168
+      },
+      "latency_ms": {
+        "median": 934,
+        "p95": 5423
+      },
+      "by_tag": {
+        "blurred": {
+          "targets": 948,
+          "recall": 0.3987,
+          "covered_recall": 0.4219
+        },
+        "extreme_light": {
+          "targets": 29,
+          "recall": 0.4483,
+          "covered_recall": 0.4483
+        },
+        "large": {
+          "targets": 365,
+          "recall": 0.9288,
+          "covered_recall": 0.9233
+        },
+        "medium": {
+          "targets": 435,
+          "recall": 0.554,
+          "covered_recall": 0.5954
+        },
+        "occluded": {
+          "targets": 383,
+          "recall": 0.2611,
+          "covered_recall": 0.2872
+        },
+        "small": {
+          "targets": 386,
+          "recall": 0.0207,
+          "covered_recall": 0.0363
+        },
+        "unusual_pose": {
+          "targets": 78,
+          "recall": 0.5256,
+          "covered_recall": 0.5385
+        }
+      }
+    },
+    "compressed": {
+      "images": 163,
+      "hidden": {
+        "targets": 1186,
+        "recall": 0.6231,
+        "covered_recall": 0.6442,
+        "covered_recall_low": 0.6165,
+        "precision": 0.7972,
+        "ap50": 0.6717,
+        "false_alarms": 188
+      },
+      "hidden_or_flagged": {
+        "targets": 1186,
+        "recall": 0.6492,
+        "covered_recall": 0.6804,
+        "covered_recall_low": 0.6534,
+        "precision": 0.7183,
+        "ap50": 0.6717,
+        "false_alarms": 302
+      },
+      "latency_ms": {
+        "median": 857,
+        "p95": 5144
+      },
+      "by_tag": {
+        "blurred": {
+          "targets": 948,
+          "recall": 0.5485,
+          "covered_recall": 0.5759
+        },
+        "extreme_light": {
+          "targets": 29,
+          "recall": 0.5862,
+          "covered_recall": 0.5862
+        },
+        "large": {
+          "targets": 365,
+          "recall": 0.9425,
+          "covered_recall": 0.9425
+        },
+        "medium": {
+          "targets": 435,
+          "recall": 0.7333,
+          "covered_recall": 0.7586
+        },
+        "occluded": {
+          "targets": 383,
+          "recall": 0.4021,
+          "covered_recall": 0.4386
+        },
+        "small": {
+          "targets": 386,
+          "recall": 0.1969,
+          "covered_recall": 0.2332
+        },
+        "unusual_pose": {
+          "targets": 78,
+          "recall": 0.5897,
+          "covered_recall": 0.6282
+        }
+      }
+    }
+  }
+}

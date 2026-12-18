@@ -1,0 +1,141 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Gitleaks reads the whole history
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -c requirements-dev.lock -e '.[dev]'
+      - run: ruff check . && ruff format --check .
+      - run: mypy
+      - name: Bandit
+        run: bandit -q -c pyproject.toml -r backend/app mlops scripts
+      - name: Gitleaks
+        run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.2 git /repo --redact
+      - name: Vulnerable dependencies
+        run: pip-audit -r requirements.lock --disable-pip
+
+  frontend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu fonts-liberation
+      - run: pip install -c requirements-dev.lock -e '.[dev,nlp]'
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models/*.onnx
+          key: models-${{ hashFiles('models/manifest.yaml') }}
+      - run: python scripts/download_models.py
+      - name: Unit, integration and end-to-end tests
+        run: pytest --cov=app --cov-fail-under=85
+        env:
+          ANON_REQUIRE_MODELS: "1"
+      - name: Evaluate text detection on documents generated here
+        run: |
+          python -m mlops.make_documents
+          python -m mlops.evaluate sensitive_text --split test
+      - name: Model quality gate
+        # Faces and plates: their pictures cannot be redistributed, so the reports measured
+        # locally are checked. A report made with another model or policy is refused.
+        run: |
+          for category in face license_plate sensitive_text; do
+            python -m mlops.gate "$category"
+          done
+
+  image:
+    needs: [code, frontend, tests]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # keyless signature
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models/*.onnx
+          key: models-${{ hashFiles('models/manifest.yaml') }}
+          fail-on-cache-miss: true
+      - run: docker build -t anonymization-platform:ci .
+      - name: Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: anonymization-platform:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: SBOM (Syft)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: anonymization-platform:ci
+          format: cyclonedx-json
+          artifact-name: sbom.cdx.json
+      - name: Start the container
+        run: |
+          docker run -d --name app --read-only --cap-drop ALL --tmpfs /tmp --tmpfs /data:uid=10001 \
+            -p 127.0.0.1:8000:8000 anonymization-platform:ci
+          timeout 60 sh -c 'until curl -fsS http://127.0.0.1:8000/api/v1/health; do sleep 2; done'
+      - name: OWASP ZAP
+        run: |
+          mkdir zap && chmod 777 zap && cp deploy/zap-rules.tsv zap/
+          docker run --rm --network host -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t http://127.0.0.1:8000 -c zap-rules.tsv -J zap.json
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - if: startsWith(github.ref, 'refs/tags/v')
+        name: Publish and sign
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IMAGE: ghcr.io/${{ github.repository }}:${{ github.ref_name }}
+        run: |
+          image=$(echo "$IMAGE" | tr '[:upper:]' '[:lower:]')
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag anonymization-platform:ci "$image"
+          docker push "$image"
+          cosign sign --yes "$(docker inspect --format '{{index .RepoDigests 0}}' "$image")"

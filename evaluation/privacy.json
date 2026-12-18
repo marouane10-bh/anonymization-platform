@@ -1,0 +1,52 @@
+{
+  "faces": 119,
+  "chance_level": 0.0084,
+  "recognition": {
+    "compressed only": {
+      "rank_1": 1.0,
+      "accepted_as_same_person": 1.0
+    },
+    "gaussian_blur": {
+      "rank_1": 0.0252,
+      "accepted_as_same_person": 0.0168
+    },
+    "pixelation": {
+      "rank_1": 0.0168,
+      "accepted_as_same_person": 0.0084
+    },
+    "black_box": {
+      "rank_1": 0.0168,
+      "accepted_as_same_person": 0.0
+    },
+    "gaussian_blur reversed": {
+      "rank_1": 0.0168,
+      "accepted_as_same_person": 0.0084
+    },
+    "pixelation reversed": {
+      "rank_1": 0.0756,
+      "accepted_as_same_person": 0.0252
+    }
+  },
+  "informed_attacker_rank_1": {
+    "gaussian_blur": 1.0,
+    "pixelation": 1.0,
+    "black_box": 0.0084
+  },
+  "objects": {
+    "gaussian_blur": {
+      "before": 767,
+      "still_found": 0.6741,
+      "new_objects": 27
+    },
+    "pixelation": {
+      "before": 767,
+      "still_found": 0.6923,
+      "new_objects": 27
+    },
+    "black_box": {
+      "before": 767,
+      "still_found": 0.6754,
+      "new_objects": 40
+    }
+  }
+}

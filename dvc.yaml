@@ -1,0 +1,50 @@
+# dvc repro            rebuild what changed
+# dvc metrics show     compare results
+stages:
+  documents:
+    cmd: python -m mlops.make_documents
+    deps:
+      - mlops/make_documents.py
+    outs:
+      - data/documents
+  wider_face:
+    cmd: python -m mlops.fetch_wider
+    deps:
+      - mlops/fetch_wider.py
+    outs:
+      - data/wider_face:
+          persist: true
+  plates:
+    cmd: python -m mlops.fetch_plates --limit 360
+    deps:
+      - mlops/fetch_plates.py
+    outs:
+      - data/plates:
+          persist: true
+  evaluate:
+    foreach:
+      face: wider_face
+      license_plate: plates
+      sensitive_text: documents
+    do:
+      cmd: python -m mlops.evaluate ${key} --split test
+      deps:
+        - data/${item}
+        - models/manifest.yaml
+        - config/policies/default.yaml
+        - backend/app/detection
+        - mlops/evaluate.py
+        - mlops/metrics.py
+      metrics:
+        - evaluation/${key}-test.json:
+            cache: false
+  gate:
+    foreach:
+      - face
+      - license_plate
+      - sensitive_text
+    do:
+      cmd: python -m mlops.gate ${item}
+      deps:
+        - evaluation/${item}-test.json
+        - config/quality_gate.yaml

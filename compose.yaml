@@ -1,0 +1,46 @@
+# Local deployment with TLS: docker compose up --build
+# Set ANON_STORAGE_KEY in .env first (python -m app.manage generate-key).
+services:
+  app:
+    build: .
+    image: anonymization-platform:local
+    environment:
+      ANON_STORAGE_KEY: ${ANON_STORAGE_KEY:?set it in .env}
+      ANON_COOKIE_SECURE: "true"
+      FORWARDED_ALLOW_IPS: "*" # only Caddy can reach this container
+    command: ["uvicorn", "--factory", "app.main:create_app", "--host", "0.0.0.0", "--port", "8000", "--no-server-header", "--proxy-headers"]
+    volumes:
+      - data:/data
+    # Temporary video files stay in memory and disappear with the container.
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 6g
+    pids_limit: 256
+    restart: unless-stopped
+    networks: [internal]
+
+  proxy:
+    image: caddy:2-alpine
+    ports:
+      - "127.0.0.1:8443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [app]
+    restart: unless-stopped
+    networks: [internal, public]
+
+networks:
+  internal:
+    internal: true
+  public:
+
+volumes:
+  data:
+  caddy:

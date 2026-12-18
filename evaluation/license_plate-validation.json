@@ -1,0 +1,182 @@
+{
+  "category": "license_plate",
+  "model": "yolov9_plates",
+  "model_version": "oim-yolov9s-608",
+  "dataset": "plates",
+  "split": "validation",
+  "policy_version": "2.0",
+  "thresholds": {
+    "hidden": 0.5,
+    "flagged": 0.3
+  },
+  "conditions": {
+    "clean": {
+      "images": 120,
+      "hidden": {
+        "targets": 122,
+        "recall": 0.9672,
+        "covered_recall": 0.9098,
+        "covered_recall_low": 0.8457,
+        "precision": 0.9916,
+        "ap50": 0.9815,
+        "false_alarms": 1
+      },
+      "hidden_or_flagged": {
+        "targets": 122,
+        "recall": 0.9754,
+        "covered_recall": 0.918,
+        "covered_recall_low": 0.8557,
+        "precision": 0.9835,
+        "ap50": 0.9815,
+        "false_alarms": 2
+      },
+      "latency_ms": {
+        "median": 215,
+        "p95": 306
+      },
+      "by_tag": {
+        "large": {
+          "targets": 50,
+          "recall": 1.0,
+          "covered_recall": 0.96
+        },
+        "medium": {
+          "targets": 58,
+          "recall": 0.9828,
+          "covered_recall": 0.8966
+        },
+        "small": {
+          "targets": 14,
+          "recall": 0.7857,
+          "covered_recall": 0.7857
+        }
+      }
+    },
+    "dark": {
+      "images": 120,
+      "hidden": {
+        "targets": 122,
+        "recall": 0.877,
+        "covered_recall": 0.8279,
+        "covered_recall_low": 0.7511,
+        "precision": 0.9907,
+        "ap50": 0.9372,
+        "false_alarms": 1
+      },
+      "hidden_or_flagged": {
+        "targets": 122,
+        "recall": 0.9098,
+        "covered_recall": 0.8607,
+        "covered_recall_low": 0.7881,
+        "precision": 0.9737,
+        "ap50": 0.9372,
+        "false_alarms": 3
+      },
+      "latency_ms": {
+        "median": 275,
+        "p95": 435
+      },
+      "by_tag": {
+        "large": {
+          "targets": 50,
+          "recall": 0.98,
+          "covered_recall": 0.94
+        },
+        "medium": {
+          "targets": 58,
+          "recall": 0.9138,
+          "covered_recall": 0.8448
+        },
+        "small": {
+          "targets": 14,
+          "recall": 0.3571,
+          "covered_recall": 0.3571
+        }
+      }
+    },
+    "blur": {
+      "images": 120,
+      "hidden": {
+        "targets": 122,
+        "recall": 0.6639,
+        "covered_recall": 0.6148,
+        "covered_recall_low": 0.5262,
+        "precision": 0.9643,
+        "ap50": 0.734,
+        "false_alarms": 3
+      },
+      "hidden_or_flagged": {
+        "targets": 122,
+        "recall": 0.6967,
+        "covered_recall": 0.6393,
+        "covered_recall_low": 0.5511,
+        "precision": 0.914,
+        "ap50": 0.734,
+        "false_alarms": 8
+      },
+      "latency_ms": {
+        "median": 314,
+        "p95": 546
+      },
+      "by_tag": {
+        "large": {
+          "targets": 50,
+          "recall": 0.7,
+          "covered_recall": 0.66
+        },
+        "medium": {
+          "targets": 58,
+          "recall": 0.7759,
+          "covered_recall": 0.7069
+        },
+        "small": {
+          "targets": 14,
+          "recall": 0.0714,
+          "covered_recall": 0.0714
+        }
+      }
+    },
+    "compressed": {
+      "images": 120,
+      "hidden": {
+        "targets": 122,
+        "recall": 0.8607,
+        "covered_recall": 0.8115,
+        "covered_recall_low": 0.733,
+        "precision": 0.9813,
+        "ap50": 0.9227,
+        "false_alarms": 2
+      },
+      "hidden_or_flagged": {
+        "targets": 122,
+        "recall": 0.9016,
+        "covered_recall": 0.8525,
+        "covered_recall_low": 0.7788,
+        "precision": 0.9565,
+        "ap50": 0.9227,
+        "false_alarms": 5
+      },
+      "latency_ms": {
+        "median": 281,
+        "p95": 407
+      },
+      "by_tag": {
+        "large": {
+          "targets": 50,
+          "recall": 0.94,
+          "covered_recall": 0.9
+        },
+        "medium": {
+          "targets": 58,
+          "recall": 0.931,
+          "covered_recall": 0.8621
+        },
+        "small": {
+          "targets": 14,
+          "recall": 0.2857,
+          "covered_recall": 0.2857
+        }
+      }
+    }
+  }
+}

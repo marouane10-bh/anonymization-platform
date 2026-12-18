@@ -1,0 +1,82 @@
+# Anonymization policy. Change `version` whenever a value changes: every result
+# records the version and the SHA-256 of the policy that produced it.
+version: "2.2"
+
+# Confidence bands, per category:
+#   confidence >= auto_threshold      -> anonymize automatically
+#   confidence >= review_threshold    -> anonymize AND request a manual review
+#   confidence >= detection_floor     -> low_confidence_action, AND request a manual review
+#   confidence <  detection_floor     -> not reported by the detector
+categories:
+  face:
+    required: true              # refuse to process when no detector is available
+    method: gaussian_blur       # gaussian_blur | pixelation | black_box
+    auto_threshold: 0.90
+    review_threshold: 0.30      # on validation: hides 82% of faces, against 78% at 0.50
+    detection_floor: 0.20
+    low_confidence_action: flag # flag | anonymize
+    margin: 0.20                # added on each side, as a fraction of the box size
+
+  license_plate:
+    required: false
+    method: pixelation
+    auto_threshold: 0.85
+    review_threshold: 0.40
+    detection_floor: 0.20
+    margin: 0.30                # 98% of the validation plates fully hidden, against 91% at 0.10
+  sensitive_text:
+    required: false
+    method: black_box
+    auto_threshold: 0.80
+    review_threshold: 0.40
+    detection_floor: 0.20
+    margin: 0.05
+
+anonymization:
+  blur_strength: 0.30           # sigma, as a fraction of the region's longest side
+  pixelation_blocks: 8          # blocks along the region's longest side
+
+validation:
+  primary_threshold: 0.30       # residual threshold for the main detector
+  independent_threshold: 0.50   # residual threshold for the second detector
+  require_independent_for: [face] # no independent model exists for the other categories
+  video_primary_every: 15       # frames between two checks by the main detectors
+  video_independent_every: 1    # the second face detector is fast enough for every frame
+  min_change_ratio: 0.25        # below this, a region is considered not anonymized
+
+video:
+  categories: [face, license_plate] # sensitive_text is possible, but OCR on video is very slow
+  detect_every: 5               # frames between two detections
+  track_buffer: 6               # detections a track may miss before it ends
+  hold: 2                       # detection intervals covered before and after each track
+  motion_margin: 0.15
+  scene_cut: 30
+
+text:
+  ner_confidence: 0.60          # spaCy gives no score; this puts names in the "medium" band
+  ner_labels: [PER, PERSON]
+  min_ocr_score: 0.50           # default of PaddleOCR; weaker readings are mostly noise
+  patterns:
+    email:
+      regex: '[\w.+-]+\s?@\s?[\w-]+(?:\s?\.\s?[\w-]+)+'
+    phone:
+      regex: '(?<![\w.])(?:\+|00)?\d(?:[\s.\-()]{0,2}\d){8,13}(?![\w])'
+      confidence: 0.90
+    iban:
+      regex: '\b[A-Z]{2}\d{2}(?:\s?[A-Z0-9]{4}){3,7}(?:\s?[A-Z0-9]{1,4})?\b'
+    moroccan_id_card:           # CIN: one or two letters, then five or six digits
+      regex: '\b[A-Z]{1,2}\s?\d{5,6}\b'
+      confidence: 0.85
+    payment_card:
+      regex: '(?<!\d)(?:\d{4}[\s-]?){3}\d{4}(?!\d)'
+    date_of_birth:
+      regex: '(?:n[ée]+\(?e?\)?\s+le|date\s+de\s+naissance|date\s+of\s+birth|birth\s*date|dob)\s*:?\s*(?P<value>\d{1,4}[\s/.\-]\w{1,9}[\s/.\-]\d{1,4})'
+      ignore_case: true
+    labelled_name:
+      regex: '\b(?:nom(?:\s+complet)?|pr[ée]nom|full\s+name|first\s+name|last\s+name|surname|name)\s*:\s*(?P<value>[\p{L}][\p{L}''’\- ]+)'
+      confidence: 0.90
+      ignore_case: true
+    labelled_address:
+      regex: '\b(?:adresse|address)\s*:\s*(?P<value>.+)'
+      confidence: 0.90
+      ignore_case: true

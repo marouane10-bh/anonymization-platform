@@ -1,0 +1,342 @@
+{
+  "category": "sensitive_text",
+  "model": "pp_ocrv5",
+  "model_version": "PP-OCRv5-mobile+fr_core_news_md+en_core_web_md-3.8.0",
+  "dataset": "documents",
+  "split": "validation",
+  "policy_version": "2.0",
+  "thresholds": {
+    "hidden": 0.4,
+    "flagged": 0.2
+  },
+  "conditions": {
+    "clean": {
+      "images": 20,
+      "hidden": {
+        "targets": 150,
+        "recall": 0.9933,
+        "covered_recall": 1.0,
+        "covered_recall_low": 0.975,
+        "precision": 0.8466,
+        "ap50": 0.9808,
+        "false_alarms": 27
+      },
+      "hidden_or_flagged": {
+        "targets": 150,
+        "recall": 0.9933,
+        "covered_recall": 1.0,
+        "covered_recall_low": 0.975,
+        "precision": 0.8466,
+        "ap50": 0.9808,
+        "false_alarms": 27
+      },
+      "latency_ms": {
+        "median": 1313,
+        "p95": 2292
+      },
+      "by_tag": {
+        "address": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "date_of_birth": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "email": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "english": {
+          "targets": 70,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "french": {
+          "targets": 80,
+          "recall": 0.9875,
+          "covered_recall": 1.0
+        },
+        "iban": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "id_card": {
+          "targets": 10,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "name": {
+          "targets": 40,
+          "recall": 0.975,
+          "covered_recall": 1.0
+        },
+        "normal_text": {
+          "targets": 121,
+          "recall": 0.9917,
+          "covered_recall": 1.0
+        },
+        "phone": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "small_text": {
+          "targets": 29,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        }
+      }
+    },
+    "dark": {
+      "images": 20,
+      "hidden": {
+        "targets": 150,
+        "recall": 0.9867,
+        "covered_recall": 1.0,
+        "covered_recall_low": 0.975,
+        "precision": 0.8457,
+        "ap50": 0.9751,
+        "false_alarms": 27
+      },
+      "hidden_or_flagged": {
+        "targets": 150,
+        "recall": 0.9867,
+        "covered_recall": 1.0,
+        "covered_recall_low": 0.975,
+        "precision": 0.8457,
+        "ap50": 0.9751,
+        "false_alarms": 27
+      },
+      "latency_ms": {
+        "median": 1229,
+        "p95": 2534
+      },
+      "by_tag": {
+        "address": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "date_of_birth": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "email": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "english": {
+          "targets": 70,
+          "recall": 0.9857,
+          "covered_recall": 1.0
+        },
+        "french": {
+          "targets": 80,
+          "recall": 0.9875,
+          "covered_recall": 1.0
+        },
+        "iban": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "id_card": {
+          "targets": 10,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "name": {
+          "targets": 40,
+          "recall": 0.95,
+          "covered_recall": 1.0
+        },
+        "normal_text": {
+          "targets": 121,
+          "recall": 0.9835,
+          "covered_recall": 1.0
+        },
+        "phone": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "small_text": {
+          "targets": 29,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        }
+      }
+    },
+    "blur": {
+      "images": 20,
+      "hidden": {
+        "targets": 150,
+        "recall": 0.7133,
+        "covered_recall": 0.68,
+        "covered_recall_low": 0.6017,
+        "precision": 0.7985,
+        "ap50": 0.6957,
+        "false_alarms": 27
+      },
+      "hidden_or_flagged": {
+        "targets": 150,
+        "recall": 0.7133,
+        "covered_recall": 0.68,
+        "covered_recall_low": 0.6017,
+        "precision": 0.7985,
+        "ap50": 0.6957,
+        "false_alarms": 27
+      },
+      "latency_ms": {
+        "median": 1871,
+        "p95": 2132
+      },
+      "by_tag": {
+        "address": {
+          "targets": 20,
+          "recall": 0.65,
+          "covered_recall": 0.45
+        },
+        "date_of_birth": {
+          "targets": 20,
+          "recall": 0.85,
+          "covered_recall": 0.85
+        },
+        "email": {
+          "targets": 20,
+          "recall": 0.45,
+          "covered_recall": 0.4
+        },
+        "english": {
+          "targets": 70,
+          "recall": 0.5714,
+          "covered_recall": 0.5714
+        },
+        "french": {
+          "targets": 80,
+          "recall": 0.8375,
+          "covered_recall": 0.775
+        },
+        "iban": {
+          "targets": 20,
+          "recall": 0.7,
+          "covered_recall": 0.55
+        },
+        "id_card": {
+          "targets": 10,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "name": {
+          "targets": 40,
+          "recall": 0.6,
+          "covered_recall": 0.675
+        },
+        "normal_text": {
+          "targets": 121,
+          "recall": 0.8099,
+          "covered_recall": 0.7851
+        },
+        "phone": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "small_text": {
+          "targets": 29,
+          "recall": 0.3103,
+          "covered_recall": 0.2414
+        }
+      }
+    },
+    "compressed": {
+      "images": 20,
+      "hidden": {
+        "targets": 150,
+        "recall": 0.98,
+        "covered_recall": 0.9933,
+        "covered_recall_low": 0.9632,
+        "precision": 0.8497,
+        "ap50": 0.9652,
+        "false_alarms": 26
+      },
+      "hidden_or_flagged": {
+        "targets": 150,
+        "recall": 0.98,
+        "covered_recall": 0.9933,
+        "covered_recall_low": 0.9632,
+        "precision": 0.8497,
+        "ap50": 0.9652,
+        "false_alarms": 26
+      },
+      "latency_ms": {
+        "median": 1457,
+        "p95": 2107
+      },
+      "by_tag": {
+        "address": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "date_of_birth": {
+          "targets": 20,
+          "recall": 0.95,
+          "covered_recall": 0.95
+        },
+        "email": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "english": {
+          "targets": 70,
+          "recall": 0.9857,
+          "covered_recall": 1.0
+        },
+        "french": {
+          "targets": 80,
+          "recall": 0.975,
+          "covered_recall": 0.9875
+        },
+        "iban": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "id_card": {
+          "targets": 10,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "name": {
+          "targets": 40,
+          "recall": 0.95,
+          "covered_recall": 1.0
+        },
+        "normal_text": {
+          "targets": 121,
+          "recall": 0.9752,
+          "covered_recall": 0.9917
+        },
+        "phone": {
+          "targets": 20,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        },
+        "small_text": {
+          "targets": 29,
+          "recall": 1.0,
+          "covered_recall": 1.0
+        }
+      }
+    }
+  }
+}

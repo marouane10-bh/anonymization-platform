@@ -1,0 +1,9 @@
+# TLS with a local certificate. On a server, replace "localhost" with the domain name:
+# Caddy then obtains a public certificate by itself.
+localhost {
+	encode zstd gzip
+	request_body {
+		max_size 500MB
+	}
+	reverse_proxy app:8000
+}

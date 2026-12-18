@@ -1,0 +1,61 @@
+{
+  "slow": {
+    "frames_with_face": 75,
+    "frames_less_than_90_percent_hidden": 0,
+    "frames_less_than_50_percent_hidden": 0,
+    "tracks": 1,
+    "validation": "passed",
+    "warnings": [],
+    "seconds": 13.3
+  },
+  "fast": {
+    "frames_with_face": 75,
+    "frames_less_than_90_percent_hidden": 0,
+    "frames_less_than_50_percent_hidden": 0,
+    "tracks": 5,
+    "validation": "passed",
+    "warnings": [
+      "3 track(s) bridged over failed detections",
+      "1 track(s) ended while the object was not at the border"
+    ],
+    "seconds": 13.1
+  },
+  "occluded": {
+    "frames_with_face": 63,
+    "frames_less_than_90_percent_hidden": 0,
+    "frames_less_than_50_percent_hidden": 0,
+    "tracks": 1,
+    "validation": "passed",
+    "warnings": [
+      "1 track(s) bridged over failed detections"
+    ],
+    "seconds": 13.9
+  },
+  "darkness": {
+    "frames_with_face": 75,
+    "frames_less_than_90_percent_hidden": 0,
+    "frames_less_than_50_percent_hidden": 0,
+    "tracks": 3,
+    "validation": "passed",
+    "warnings": [],
+    "seconds": 12.9
+  },
+  "late": {
+    "frames_with_face": 42,
+    "frames_less_than_90_percent_hidden": 0,
+    "frames_less_than_50_percent_hidden": 0,
+    "tracks": 1,
+    "validation": "passed",
+    "warnings": [],
+    "seconds": 13.1
+  },
+  "cut": {
+    "frames_with_face": 75,
+    "frames_less_than_90_percent_hidden": 0,
+    "frames_less_than_50_percent_hidden": 0,
+    "tracks": 2,
+    "validation": "passed",
+    "warnings": [],
+    "seconds": 14.2
+  }
+}

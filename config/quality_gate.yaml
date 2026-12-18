@@ -1,0 +1,33 @@
+# Promotion rules, on the test split, for "covered recall": the share of annotated elements
+# hidden by at least 90% once the policy margin is added.
+#
+# minimum: the lower bound of the 95% confidence interval measured on 2026-12-15, rounded down.
+#          A model below it is refused: it would be worse than the current one.
+# target:  the project goal. Reported when not reached; it does not block, because no model
+#          available reaches it (see docs/MODEL_CARDS.md).
+face:
+  minimum:
+    clean: {hidden.covered_recall: 0.80}
+    dark: {hidden.covered_recall: 0.62}
+    blur: {hidden.covered_recall: 0.48}
+    compressed: {hidden.covered_recall: 0.61}
+  target:
+    clean: {hidden.covered_recall: 0.98}
+  max_regression: 0.01
+license_plate:
+  minimum:
+    clean: {hidden.covered_recall: 0.93}
+    dark: {hidden.covered_recall: 0.90}
+    blur: {hidden.covered_recall: 0.59}
+    compressed: {hidden.covered_recall: 0.88}
+  target:
+    clean: {hidden.covered_recall: 0.98}
+  max_regression: 0.01
+sensitive_text:
+  minimum:
+    clean: {hidden.covered_recall: 0.97}
+    compressed: {hidden.covered_recall: 0.96}
+    blur: {hidden.covered_recall: 0.44}
+  target:
+    clean: {hidden.covered_recall: 0.98}
+  max_regression: 0.01

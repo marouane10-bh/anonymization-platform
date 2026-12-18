@@ -1,0 +1,26 @@
+# Never commit personal data, weights or secrets
+/data/
+/outputs/
+/models/**/*.onnx
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+/frontend/dist/
+/mlruns/
+/mlflow.db
+/reports/tmp/
+*.part
+/build/

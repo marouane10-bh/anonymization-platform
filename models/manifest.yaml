@@ -1,0 +1,48 @@
+# Weights are not committed. scripts/download_models.py fetches them, and the
+# application refuses to load any file whose SHA-256 differs from this manifest.
+models:
+  retinaface_r34:
+    file: retinaface_r34.onnx
+    version: "yakhyo-v0.0.1"
+    url: https://github.com/yakhyo/retinaface-pytorch/releases/download/v0.0.1/retinaface_r34.onnx
+    sha256: bd0263dc2a465d32859555cb1741f2d98991eb0053696e8ee33fec583d30e630
+    license: MIT (repository); trained on WIDER FACE, which is CC BY-NC-ND
+  yunet:
+    file: face_detection_yunet_2026may.onnx
+    version: "2026may"
+    url: https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/face_detection_yunet_2026may.onnx
+    sha256: ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0
+    license: MIT; trained on WIDER FACE, which is CC BY-NC-ND
+  yolov9_plates:
+    file: plates_yolov9s_608.onnx
+    version: "oim-yolov9s-608"
+    url: https://github.com/ankandrew/open-image-models/releases/download/assets/yolo-v9-s-608-license-plates-end2end.onnx
+    sha256: 2b878b38d9aa07b6ddc3ea75c4ffcb39869bc5c218e0a14002f60ab2f7b0be9a
+    license: MIT (repository); training data not documented by the author
+  pp_ocrv5_det:
+    file: ppocrv5_det.onnx
+    version: "PP-OCRv5-mobile"
+    url: https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/det/ch_PP-OCRv5_det_mobile.onnx
+    sha256: 4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae
+    license: Apache-2.0 (PaddleOCR; ONNX export by RapidOCR)
+  pp_ocrv5_latin_rec:
+    file: ppocrv5_latin_rec.onnx
+    version: "PP-OCRv5-mobile"
+    url: https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/latin_PP-OCRv5_rec_mobile.onnx
+    sha256: b20bd37c168a570f583afbc8cd7925603890efbcdc000a59e22c269d160b5f5a
+    license: Apache-2.0 (PaddleOCR; ONNX export by RapidOCR)
+
+# Only used by mlops/privacy.py, never by the application.
+evaluation_models:
+  sface:
+    file: evaluation/sface.onnx
+    version: "2021dec"
+    url: https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/face_recognition_sface_2021dec.onnx
+    sha256: 0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79
+    license: Apache-2.0 (OpenCV Zoo)
+  yolox:
+    file: evaluation/yolox.onnx
+    version: "2022nov"
+    url: https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/object_detection_yolox/object_detection_yolox_2022nov.onnx
+    sha256: c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063
+    license: Apache-2.0 (OpenCV Zoo)
