@@ -33,7 +33,7 @@ jobs:
       - name: Gitleaks
         run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.24.2 git /repo --redact
       - name: Vulnerable dependencies
-        run: pip-audit -r requirements.lock --disable-pip
+        run: pip-audit -r requirements.lock --disable-pip --no-deps
 
   frontend:
     runs-on: ubuntu-24.04
